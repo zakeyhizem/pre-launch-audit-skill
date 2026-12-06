@@ -1,6 +1,6 @@
-# Track C: UI/UX & Professional Design Standards (6 Checks)
+# Track C: UI/UX & Professional Design Standards (7 Checks)
 
-قائمة البنود الـ 6 لضمان احترافية التصميم، تناسق الألوان، التجاوب، وسهولة إدارة البيانات في المواقع والتطبيقات ولوحات التحكم.
+قائمة البنود الـ 7 لضمان احترافية التصميم، تناسق الألوان، الأيقونات، التجاوب، وسهولة إدارة البيانات في المواقع والتطبيقات ولوحات التحكم.
 
 ---
 
@@ -18,3 +18,5 @@
    Do **not** leave creation/add input forms permanently open on list or dashboard pages. Instead, provide a clear **Add button (`+ إضافة` / `+ Add`)** that opens a clean, focused **Modal / Dialog** (or slide-over Drawer) for entering and submitting new records.
 6. **Item Actions (Edit & Delete) / زر إجراءات للتعديل والحذف:**
    Provide a clear **Actions** button or action menu on every manageable item/table row containing **Edit (`تعديل`)** (opening an edit modal/drawer pre-filled with the item's data) and **Delete (`حذف`)** (protected by a confirmation dialog before destructive removal).
+7. **Strict No-Emoji Policy & Hugeicons Standard / منع الإيموجي نهائياً واستخدام مكتبة Hugeicons للأيقونات:**
+   **Strictly prohibit emojis** anywhere in the UI/design (navigation, buttons, headings, cards, alerts, badges, tables, empty states, toasts, or footers). Use **[Hugeicons](https://hugeicons.com/)** consistently for all interface icons (e.g., `@hugeicons/react` + `@hugeicons/core-free-icons` or official Hugeicons SVGs) with uniform stroke width, consistent sizing, and theme-aware colors.

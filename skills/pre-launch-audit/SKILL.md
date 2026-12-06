@@ -1,9 +1,9 @@
 ---
 name: pre-launch-audit
 description: >-
-  Unified 35-point pre-launch audit skill combining a Zero-Trust application security audit
+  Unified 36-point pre-launch audit skill combining a Zero-Trust application security audit
   (14 checks), a legal compliance, transparency, and WCAG AA accessibility audit (15 checks),
-  and professional UI/UX & dashboard design standards (6 checks).
+  and professional UI/UX & dashboard design standards (7 checks).
   Use when the user asks for a pre-launch audit, security audit, code audit, vulnerability review,
   legal compliance check, cookie consent audit, accessibility audit, or UI/UX design audit — or in Arabic:
   "فحص ما قبل الإطلاق", "فحص أمني", "تدقيق أمني", "التدقيق القانوني", "إمكانية الوصول", "فحص التصميم".
@@ -35,15 +35,15 @@ Before auditing, inspect the repository to determine:
 
 Select the appropriate track(s) based on the user's request:
 
-- **Full Pre-Launch Audit (Default):** Run **all three tracks** — Track A (14 Security Checks), Track B (15 Legal & Accessibility Checks), and Track C (6 UI/UX & Design Standards Checks) — **35 checks total**.
+- **Full Pre-Launch Audit (Default):** Run **all three tracks** — Track A (14 Security Checks), Track B (15 Legal & Accessibility Checks), and Track C (7 UI/UX & Design Standards Checks) — **36 checks total**.
 - **Security Audit Only:** When the user specifically requests a security or code audit (`فحص أمني` / `security audit`), run Track A.
 - **Legal & Accessibility Only:** When the user specifically requests legal compliance, cookies, or accessibility (`التدقيق القانوني` / `legal & accessibility audit`), run Track B.
-- **UI/UX & Design Only:** When the user specifically requests a UI/UX, theme, responsiveness, or admin interface audit (`فحص التصميم` / `UI/UX design audit`), run Track C.
+- **UI/UX & Design Only:** When the user specifically requests a UI/UX, theme, responsiveness, icon, or admin interface audit (`فحص التصميم` / `UI/UX design audit`), run Track C.
 
 ### Detailed Checklists (Read Before Auditing)
 - **Track A — Security Audit (14 Checks):** Read [security-checklist.md](./references/security-checklist.md)
 - **Track B — Legal, UX & Accessibility Audit (15 Checks):** Read [legal-ux-a11y-checklist.md](./references/legal-ux-a11y-checklist.md)
-- **Track C — UI/UX & Professional Design Standards (6 Checks):** Read [ui-ux-design-checklist.md](./references/ui-ux-design-checklist.md)
+- **Track C — UI/UX & Professional Design Standards (7 Checks):** Read [ui-ux-design-checklist.md](./references/ui-ux-design-checklist.md)
 
 ---
 
@@ -61,12 +61,12 @@ For every issue, provide:
 - **Remediation Plan:** Exact technical fix.
 
 #### B. Legal, Accessibility & UI/UX Design Report (Tracks B & C)
-Present a structured status table covering all checked items (15 Legal/A11y items + 6 UI/UX Design items):
+Present a structured status table covering all checked items (15 Legal/A11y items + 7 UI/UX Design items):
 
 | # | Track / المسار | Check / البند | Status / الحالة | Notes / الملاحظات |
 |---|---|---|---|---|
 | 1–15 | Legal & A11y | Item Name | `✅ Present` / `❌ Missing` / `⚠️ Needs Fix` / `➖ N/A` | Concise finding |
-| 1–6 | UI/UX Design | Item Name | `✅ Present` / `❌ Missing` / `⚠️ Needs Fix` / `➖ N/A` | Concise finding |
+| 1–7 | UI/UX Design | Item Name | `✅ Present` / `❌ Missing` / `⚠️ Needs Fix` / `➖ N/A` | Concise finding |
 
 Follow the table with a clear list of any **missing business/legal details** needed from the user before implementing Track B pages.
 
@@ -80,7 +80,7 @@ Follow the table with a clear list of any **missing business/legal details** nee
    - Never leave placeholder comments (e.g., `// TODO: add validation`). Write complete, production-ready code.
 2. **Legal, Accessibility & UI/UX Design Remediation (Tracks B & C):**
    - Once the user provides missing business data and approves the plan, implement all missing or failing items directly in the codebase using the project's language and a refined, non-purple professional design system.
-   - Verify that cookie consent blocks tracking scripts until consent is granted, forms enforce unchecked explicit consent, light/dark/system themes work cleanly, all screens are responsive, creation forms open via an **Add** button inside a modal/drawer (never left permanently open), every manageable row/item exposes an **Actions** control for **Edit** and **Delete** (with confirmation), and keyboard navigation / contrast / alt text work without breaking existing functionality.
+   - Verify that cookie consent blocks tracking scripts until consent is granted, forms enforce unchecked explicit consent, light/dark/system themes work cleanly, all screens are responsive, creation forms open via an **Add** button inside a modal/drawer (never left permanently open), every manageable row/item exposes an **Actions** control for **Edit** and **Delete** (with confirmation), **zero emojis** remain anywhere in the UI (replaced with **[Hugeicons](https://hugeicons.com/)**), and keyboard navigation / contrast / alt text work without breaking existing functionality.
 3. **Final Summary & Manual Actions:**
    - List every file created or modified.
    - Run relevant build, lint, or test commands to confirm nothing is broken.
