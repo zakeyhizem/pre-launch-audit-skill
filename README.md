@@ -1,58 +1,70 @@
 # Pre-Launch Audit Skill (`pre-launch-audit`)
 
-A unified **36-point Agent Skill** for **Claude Code** and **Antigravity** (and any Agent Skills–compatible IDE/CLI) that combines:
+A unified **36-point Agent Skill** built on the open **Agent Skills** standard — compatible with **all AI coding agents** including **Claude Code**, **Antigravity**, **Cursor**, **OpenAI Codex**, **GitHub Copilot**, **Windsurf**, **Gemini CLI**, **Cline**, **Roo Code**, **OpenCode**, **Amp**, and more.
+
+It combines three comprehensive audit & remediation tracks:
 - **Track A — Zero-Trust Application Security Audit (14 checks):** Secrets, `.env`/Git hygiene, CORS/hardening, supply chain/slopsquatting, RLS, IDOR, Mass Assignment, Excessive Data Exposure, server-side validation, rate limiting, injection & file upload safety, SSRF, JWT/session security, and race conditions (TOCTOU).
 - **Track B — Legal Compliance, UX Transparency & WCAG AA Accessibility Audit (15 checks):** Privacy Policy, Terms of Service, Refund Policy, Cookie Policy, real blocking Cookie Consent Banner, explicit form consents, third-party script audit, no dark patterns, price transparency, no fake reviews, alt text, color contrast (light & dark), keyboard navigation, business info, and email unsubscribe / data deletion rights.
 - **Track C — UI/UX & Professional Design Standards (7 checks):** No default purple AI-template palettes (refined professional color design), admin profile & site settings editing, Light / Dark / System theme support, full responsiveness across all viewports, Add button + Modal/Drawer for creation forms (no permanently open forms), clear Actions controls (Edit & Delete with confirmation), and a strict **no-emoji UI policy** using **[Hugeicons](https://hugeicons.com/)** for all icons.
 
-> **مهارة موحّدة (Agent Skill) لفحص ما قبل الإطلاق** لـ **Claude Code** و **Antigravity** تجمع بين **الفحص الأمني الشامل (14 بنداً)**، **التدقيق القانوني وإمكانية الوصول WCAG AA (15 بنداً)**، و**معايير التصميم الاحترافي وواجهات الإدارة (7 بنود — تشمل منع الإيموجي نهائياً واعتماد Hugeicons)** — بإجمالي **36 بنداً** في سير عمل واحد من مرحلتين (تقرير مفصّل ← إصلاح وتنفيذ مباشر).
+> **مهارة موحّدة (Agent Skill) لفحص ما قبل الإطلاق** مبنية على المعيار المفتوح وتدعم **جميع وكلاء البرمجة بالذكاء الاصطناعي** (**Claude Code، Antigravity، Cursor، OpenAI Codex، GitHub Copilot، Windsurf، Gemini CLI، Cline، Roo Code، OpenCode** وغيرها). تجمع بين **الفحص الأمني الشامل (14 بنداً)**، **التدقيق القانوني وإمكانية الوصول WCAG AA (15 بنداً)**، و**معايير التصميم الاحترافي ومنع الإيموجي واعتماد Hugeicons (7 بنود)** — بإجمالي **36 بنداً** في سير عمل واحد من مرحلتين (تقرير مفصّل ← إصلاح وتنفيذ مباشر).
 
 ---
 
-## Quick Install / التثبيت السريع
+## Quick Install / التثبيت السريع (لجميع الوكلاء)
 
-### Using `npx skills` (Recommended — Works for Claude Code & Antigravity)
+### Universal Install via `npx skills` (Recommended / الموصى به)
 
 ```bash
-# Claude Code (project-level)
-npx skills add zakeyhizem/pre-launch-audit-skill --agent claude-code
+# Auto-detect and select from your installed agents (project-level)
+npx skills add zakeyhizem/pre-launch-audit-skill
 
-# Claude Code (global — all projects)
+# Install globally across ALL supported agents on your machine
+npx skills add zakeyhizem/pre-launch-audit-skill -g --all
+
+# Target a specific agent (project-level or add -g for global)
 npx skills add zakeyhizem/pre-launch-audit-skill -g --agent claude-code
-
-# Antigravity (project-level)
-npx skills add zakeyhizem/pre-launch-audit-skill --agent antigravity
-
-# Antigravity (global — all projects)
 npx skills add zakeyhizem/pre-launch-audit-skill -g --agent antigravity
+npx skills add zakeyhizem/pre-launch-audit-skill -g --agent cursor
+npx skills add zakeyhizem/pre-launch-audit-skill -g --agent codex
+npx skills add zakeyhizem/pre-launch-audit-skill -g --agent github-copilot
+npx skills add zakeyhizem/pre-launch-audit-skill -g --agent windsurf
+npx skills add zakeyhizem/pre-launch-audit-skill -g --agent gemini-cli
+npx skills add zakeyhizem/pre-launch-audit-skill -g --agent cline
+npx skills add zakeyhizem/pre-launch-audit-skill -g --agent opencode
 ```
 
 ### Manual Installation / التثبيت اليدوي
 
-Copy the `skills/pre-launch-audit/` directory into your tool's skills folder:
+Copy the `skills/pre-launch-audit/` folder into your agent's skills directory:
 
-| Tool / الأداة | Project Scope (نطاق المشروع) | Global Scope (نطاق الجهاز بالكامل) |
+| Agent / الوكيل | Project Scope (نطاق المشروع) | Global Scope (نطاق الجهاز بالكامل) |
 |---|---|---|
+| **Universal Standard (Open Agent Skills)** | `.agents/skills/pre-launch-audit/` | `~/.agents/skills/pre-launch-audit/` |
 | **Claude Code** | `.claude/skills/pre-launch-audit/` | `~/.claude/skills/pre-launch-audit/` |
 | **Antigravity** | `.agents/skills/pre-launch-audit/` | `~/.gemini/config/skills/pre-launch-audit/` |
+| **Cursor** | `.cursor/skills/pre-launch-audit/` | `~/.cursor/skills/pre-launch-audit/` |
+| **OpenAI Codex** | `.codex/skills/pre-launch-audit/` | `~/.codex/skills/pre-launch-audit/` |
+| **GitHub Copilot** | `.github/skills/pre-launch-audit/` | `~/.copilot/skills/pre-launch-audit/` |
+| **Windsurf** | `.windsurf/skills/pre-launch-audit/` | `~/.codeium/windsurf/skills/pre-launch-audit/` |
+| **Gemini CLI** | `.gemini/skills/pre-launch-audit/` | `~/.gemini/skills/pre-launch-audit/` |
+| **Cline / Roo Code** | `.cline/skills/pre-launch-audit/` | `~/.cline/skills/pre-launch-audit/` |
 
 ---
 
 ## How to Use / طريقة الاستدعاء
 
-### In Claude Code
-- **Slash command:** Type `/pre-launch-audit`
-- **Natural language:** Ask in English or Arabic:
+- **Slash command (in agents that support it, e.g. Claude Code / Cursor / Codex):**
+  ```text
+  /pre-launch-audit
+  ```
+- **Natural language (works automatically across ALL agents via Progressive Disclosure):**
   - *"Run a full pre-launch audit on this project"*
   - *"Run a security audit on the backend"*
+  - *"Audit UI/UX design, themes, modals, and replace emojis with Hugeicons"*
   - *"نفّذ فحص ما قبل الإطلاق لهذا المشروع"*
   - *"افحص الامتثال القانوني وإمكانية الوصول"*
-
-### In Antigravity
-Antigravity automatically discovers and loads the skill via progressive disclosure when you ask for:
-- *"Run a pre-launch audit"* / *"فحص ما قبل الإطلاق"*
-- *"Perform a security audit"* / *"فحص أمني للمشروع"*
-- *"Check legal compliance and WCAG accessibility"* / *"التدقيق القانوني وإمكانية الوصول"*
+  - *"افحص التصميم والألوان والوضع الداكن"*
 
 ---
 
