@@ -1,13 +1,13 @@
 # Pre-Launch Audit Skill (`pre-launch-audit`)
 
-A unified **36-point Agent Skill** built on the open **Agent Skills** standard — compatible with **all AI coding agents** including **Claude Code**, **Antigravity**, **Cursor**, **OpenAI Codex**, **GitHub Copilot**, **Windsurf**, **Gemini CLI**, **Cline**, **Roo Code**, **OpenCode**, **Amp**, and more.
+A unified **38-point Agent Skill** built on the open **Agent Skills** standard — compatible with **all AI coding agents** including **Claude Code**, **Antigravity**, **Cursor**, **OpenAI Codex**, **GitHub Copilot**, **Windsurf**, **Gemini CLI**, **Cline**, **Roo Code**, **OpenCode**, **Amp**, and more.
 
 It combines three comprehensive audit & remediation tracks:
-- **Track A — Zero-Trust Application Security Audit (14 checks):** Secrets, `.env`/Git hygiene, CORS/hardening, supply chain/slopsquatting, RLS, IDOR, Mass Assignment, Excessive Data Exposure, server-side validation, rate limiting, injection & file upload safety, SSRF, JWT/session security, and race conditions (TOCTOU).
+- **Track A — Zero-Trust Application Security Audit (16 checks):** Secrets, `.env`/Git hygiene, CORS/hardening, supply chain/slopsquatting, RLS, IDOR, Mass Assignment, Excessive Data Exposure, server-side validation, rate limiting, injection & file upload safety, **Stored & Reflected XSS protection** (safe rendering, `DOMPurify`/`bluemonday`/`HTML Purifier`, blocking `javascript:`/`data:` URLs), **CSP & security headers** (`Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`), SSRF, **JWT/session & `HttpOnly` cookie security** (flagging `localStorage`/`sessionStorage` tokens), and race conditions (TOCTOU).
 - **Track B — Legal Compliance, UX Transparency & WCAG AA Accessibility Audit (15 checks):** Privacy Policy, Terms of Service, Refund Policy, Cookie Policy, real blocking Cookie Consent Banner, explicit form consents, third-party script audit, no dark patterns, price transparency, no fake reviews, alt text, color contrast (light & dark), keyboard navigation, business info, and email unsubscribe / data deletion rights.
 - **Track C — UI/UX & Professional Design Standards (7 checks):** No default purple AI-template palettes (refined professional color design), admin profile & site settings editing, Light / Dark / System theme support, full responsiveness across all viewports, Add button + Modal/Drawer for creation forms (no permanently open forms), clear Actions controls (Edit & Delete with confirmation), and a strict **no-emoji UI policy** using **[Hugeicons](https://hugeicons.com/)** for all icons.
 
-> **مهارة موحّدة (Agent Skill) لفحص ما قبل الإطلاق** مبنية على المعيار المفتوح وتدعم **جميع وكلاء البرمجة بالذكاء الاصطناعي** (**Claude Code، Antigravity، Cursor، OpenAI Codex، GitHub Copilot، Windsurf، Gemini CLI، Cline، Roo Code، OpenCode** وغيرها). تجمع بين **الفحص الأمني الشامل (14 بنداً)**، **التدقيق القانوني وإمكانية الوصول WCAG AA (15 بنداً)**، و**معايير التصميم الاحترافي ومنع الإيموجي واعتماد Hugeicons (7 بنود)** — بإجمالي **36 بنداً** في سير عمل واحد من مرحلتين (تقرير مفصّل ← إصلاح وتنفيذ مباشر).
+> **مهارة موحّدة (Agent Skill) لفحص ما قبل الإطلاق** مبنية على المعيار المفتوح وتدعم **جميع وكلاء البرمجة بالذكاء الاصطناعي** (**Claude Code، Antigravity، Cursor، OpenAI Codex، GitHub Copilot، Windsurf، Gemini CLI، Cline، Roo Code، OpenCode** وغيرها). تجمع بين **الفحص الأمني الشامل (16 بنداً — يشمل الحماية من XSS و CSP وكوكيز الجلسات الآمنة)**، **التدقيق القانوني وإمكانية الوصول WCAG AA (15 بنداً)**، و**معايير التصميم الاحترافي ومنع الإيموجي واعتماد Hugeicons (7 بنود)** — بإجمالي **38 بنداً** في سير عمل واحد من مرحلتين (تقرير مفصّل ← إصلاح وتنفيذ مباشر).
 
 ---
 
@@ -70,8 +70,8 @@ Copy the `skills/pre-launch-audit/` folder into your agent's skills directory:
 
 ## Execution Modes / أوضاع التشغيل
 
-1. **Full Pre-Launch Audit (Default):** Runs all **36 checks** (Track A + Track B + Track C).
-2. **Security Audit Only:** Runs Track A (**14 checks**) with severity-ranked findings (**Critical / High / Medium / Low**) and direct remediation of Critical/High issues.
+1. **Full Pre-Launch Audit (Default):** Runs all **38 checks** (Track A + Track B + Track C).
+2. **Security Audit Only:** Runs Track A (**16 checks**, including XSS, CSP & secure cookies) with severity-ranked findings (**Critical / High / Medium / Low**), direct remediation of Critical/High issues, and an XSS verification checklist.
 3. **Legal & Accessibility Only:** Runs Track B (**15 checks**) with a status table (`✅` / `❌` / `⚠️` / `➖`), asks for missing business data without inventing anything, and implements fixes matching your project's language (`RTL`/`LTR`) and design system.
 4. **UI/UX & Design Only:** Runs Track C (**7 checks**) covering professional non-purple palettes, admin self-editing, Light/Dark/System themes, full responsiveness, modal-based Add forms, Edit/Delete row actions, strict no-emoji UI policy, and Hugeicons icons.
 
@@ -87,7 +87,7 @@ pre-launch-audit-skill/
     └── pre-launch-audit/
         ├── SKILL.md                              # Main skill definition & 2-phase workflow
         └── references/
-            ├── security-checklist.md             # Track A: 14 Zero-Trust security checks
+            ├── security-checklist.md             # Track A: 16 Zero-Trust security, XSS & CSP checks
             ├── legal-ux-a11y-checklist.md        # Track B: 15 Legal, UX & WCAG AA checks
             └── ui-ux-design-checklist.md         # Track C: 7 UI/UX & professional design checks
 ```

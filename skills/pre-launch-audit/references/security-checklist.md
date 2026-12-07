@@ -1,4 +1,4 @@
-# Track A: Application Security Audit Checklist (14 Checks)
+# Track A: Application Security Audit Checklist (16 Checks)
 
 Perform a comprehensive, adversarial security audit across **Frontend, Backend, Database/Schemas, and Configuration**. Assume all client-side inputs, headers, and requests are untrusted (**Zero Trust**).
 
@@ -30,7 +30,7 @@ Perform a comprehensive, adversarial security audit across **Frontend, Backend, 
 
 ---
 
-## C. Input Validation, Injection & Network
+## C. Input Validation, Injection, XSS & Network
 
 9. **Server-Side Validation:**
    Never rely on frontend/HTML5 validation. Enforce strict server-side validation for types, ranges, prices, quantities, and business rules.
@@ -38,14 +38,24 @@ Perform a comprehensive, adversarial security audit across **Frontend, Backend, 
     Ensure strict rate limiting is applied to authentication endpoints (login, register, password reset, OTP) and sensitive APIs.
 11. **Injection & Unsafe File Uploads:**
     Verify all database queries use parameterized statements (including allowlists for dynamic `ORDER BY` or table/column names). For file uploads, validate file content (Magic Bytes), restrict dangerous types (such as SVG/HTML/executables), rename files randomly, and store them outside executable paths.
-12. **SSRF Protection:**
+12. **XSS Protection — Strict Output Encoding & Safe Rendering (Stored & Reflected XSS):**
+    - Review all places where user-supplied data, URL query parameters, or database values are rendered in the UI.
+    - Replace unsafe HTML injection methods (`innerHTML`, `outerHTML`, `document.write`, `dangerouslySetInnerHTML`, `v-html`, or unescaped template variables) with safe text rendering (`textContent`, auto-escaped templates).
+    - If rich text/HTML input is genuinely required, sanitize it strictly on **both backend and frontend** using a proven library (`DOMPurify` for JS, `bluemonday` for Go, `HTML Purifier` for PHP, `nh3`/`bleach` for Python) — never regex or keyword blacklists.
+    - Validate and encode all URL parameters reflected in the page or used in redirects, and explicitly block `javascript:` and `data:` protocols in `href` / `src` attributes.
+13. **Content Security Policy (CSP) & Security Headers (Defense in Depth):**
+    - Add a strong `Content-Security-Policy` HTTP response header in backend middleware or web server configuration, restricting `script-src` to `'self'` (plus only explicitly trusted domains required by the project) and blocking unauthorized inline/external script execution.
+    - Enforce supporting security headers: `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`.
+14. **SSRF Protection:**
     For any feature fetching external URLs or webhooks, block private/internal IP ranges (`127.0.0.1`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.169.254`, IPv6 loopback/link-local, etc.).
 
 ---
 
 ## D. Authentication & Business Logic
 
-13. **Session & JWT Security:**
-    Verify strong signing secrets, short token lifetimes, secure storage (`HttpOnly`, `Secure`, `SameSite` cookies where applicable), and proper token/session invalidation on logout or password change.
-14. **Race Conditions & Concurrency:**
+15. **Session, JWT & Secure Authentication Cookies:**
+    - Verify strong signing secrets, short token lifetimes, and proper token/session invalidation on logout or password change.
+    - Audit all cookie creation logic (login, session, JWT storage) and enforce `HttpOnly`, `Secure` (in production/HTTPS), and `SameSite=Lax` (or `Strict`) flags on all authentication/session cookies so JavaScript cannot access them.
+    - Flag any sensitive auth tokens stored in `localStorage` or `sessionStorage` and recommend migrating them to `HttpOnly` cookies.
+16. **Race Conditions & Concurrency:**
     Inspect financial operations, balances, inventory, and coupon/redeem logic for TOCTOU (Time-of-Check to Time-of-Use) flaws. Enforce atomic database transactions, row-level locking (`SELECT ... FOR UPDATE`), or idempotency keys.
